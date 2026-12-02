@@ -2017,15 +2017,15 @@
       reveals.forEach(function (el) { io.observe(el); });
 
       // Animate skill bars when visible
-      var bars = document.querySelectorAll('.bar-fill');
+      var bars = document.querySelectorAll('.bar');
       var barIO = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            var bar = entry.target;
-            requestAnimationFrame(function () {
-              bar.style.transform = 'scaleX(' + (bar.dataset.pct / 100) + ')';
+            var fill = entry.target.querySelector('.bar-fill');
+            if (fill) requestAnimationFrame(function () {
+              fill.style.transform = 'scaleX(' + (fill.dataset.pct / 100) + ')';
             });
-            barIO.unobserve(bar);
+            barIO.unobserve(entry.target);
           }
         });
       }, { threshold: 0.4 });
